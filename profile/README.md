@@ -13,7 +13,8 @@
   <a href="https://endorium.space">Website</a> ·
   <a href="https://endorium.space/docs/">Documentation</a> ·
   <a href="https://github.com/Endorium-Group/EndoriumFort-CE/releases">Releases</a> ·
-  <a href="https://github.com/Endorium-Group/EndoriumFort-CE/discussions">Discussions</a>
+  <a href="https://github.com/Endorium-Group/EndoriumFort-CE/discussions">Discussions</a> ·
+  <a href="https://status.endorium.space">Status</a>
 </p>
 
 <p align="center">
@@ -67,13 +68,14 @@ covers Compose, building from source and production setups.
 | **EndoriumFort DrawBridge** | Local Go agent that tunnels native clients (RDP, raw TCP) through the bastion, with `endoriumfort://` deep links. | Enterprise |
 | **EndoriumFort Bird** | Mobile companion: approve access requests from a push notification, TOTP and passkey authenticator. | In development |
 | **[EndoriumSpace](https://github.com/Endorium-Group/EndoriumSpace)** | [endorium.space](https://endorium.space): product site, docs, community Q&A, sizing calculator. | Public |
+| **[EndoriumStatus](https://github.com/Endorium-Group/EndoriumStatus)** | [status.endorium.space](https://status.endorium.space): public status page (Upptime). | Public |
 
 ### Editions
 
 The **Community Edition** is source-available and free for personal, educational, research
 and internal non-production use. The **Enterprise Edition** adds RDP/VNC, Kubernetes shells,
 session recording, just-in-time access, SIEM export and HA, with licenses verified fully
-offline. The split is documented in [OPEN-CORE.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/OPEN-CORE.md).
+offline. Enterprise gets one long-term release a year with 5 years of security fixes; every edition gets the latest release and its fixes. The split is documented in [OPEN-CORE.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/OPEN-CORE.md).
 
 ### Also from Endorium
 
@@ -84,11 +86,14 @@ offline. The split is documented in [OPEN-CORE.md](https://github.com/Endorium-G
 
 Found a bug or want a feature? [Open an issue](https://github.com/Endorium-Group/EndoriumFort-CE/issues/new/choose).
 Questions about deploying it go to [Discussions](https://github.com/Endorium-Group/EndoriumFort-CE/discussions).
-Security reports go through a [private advisory](https://github.com/Endorium-Group/EndoriumFort-CE/security/advisories/new), never a public issue.
+Security reports go through a [private advisory](https://github.com/Endorium-Group/EndoriumFort-CE/security/advisories/new) or to **security@endorium.space**, never a public issue.
+Service status is published at [status.endorium.space](https://status.endorium.space).
 
 For Enterprise licensing or anything else: **contact@endorium.space**
 
 ### Team
+
+EndoriumFort is built by its three co-founders: **Louis TREARD**, **Cyril TILAN** and **Brewn DIGONNAUX-LANRELEC** (`firstname.lastname@endorium.space`).
 
 <table>
   <tr>
