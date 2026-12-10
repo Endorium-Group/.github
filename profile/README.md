@@ -75,9 +75,11 @@ The [quick start](https://github.com/Endorium-Group/EndoriumFort-CE#quick-start)
 | Project | Role | Status |
 |---|---|---|
 | **[EndoriumFort CE](https://github.com/Endorium-Group/EndoriumFort-CE)** | The bastion itself: web SSH, HTTP proxy, remote browser isolation, file share drives, Workspace portal, vault, MFA, audit. C++ backend, React console. | Public |
-| **EndoriumFort RdpGate** | Browser RDP gateway written in Go with the standard library only, one process per session: clipboard per policy, recording, live observation, RemoteApp. | Enterprise |
-| **EndoriumFort AppGate** | Direct web access gate: each published application on its own subdomain, opened with a single-use ticket signed by the bastion, with transfer rules and an HTTP journal. | Enterprise |
-| **EndoriumFort DrawBridge** | Local Go agent that tunnels native clients (RDP, raw TCP) through the bastion, mounts drives natively, with `endoriumfort://` deep links. | Enterprise |
+| **EndoriumFort WatchTower** | Browser RDP gateway written in Go with the standard library only, one process per session: clipboard per policy, recording, live observation, RemoteApp. | Enterprise |
+| **EndoriumFort Shield** | Direct web access gate: each published application on its own subdomain, opened with a single-use ticket signed by the bastion, with transfer rules and an HTTP journal. | Enterprise |
+| **EndoriumFort Keep** | The keep, where files are stored: the hardened file share service behind the web drives, shares, native drives and the file journal. | Included in CE |
+| **EndoriumFort PostGuard** | Site relay: calls the bastion from a remote network (no inbound port to open) and carries its sessions to the machines there. | Enterprise |
+| **EndoriumFort DrawBridge** | Local Go agent that tunnels native clients (RDP, raw TCP) through the bastion and mounts drives natively, with `endoriumfort://` deep links. | Enterprise |
 | **EndoriumFort Bird** | Mobile companion: approve access requests from a push notification, TOTP and passkey authenticator. | In development |
 | **EndoriumLearn** | Training platform: guided labs in a simulated console, quizzes and the partner certification. | Private |
 | **[EndoriumSpace](https://github.com/Endorium-Group/EndoriumSpace)** | [endorium.space](https://endorium.space): product site, docs, community Q&A, sizing calculator. | Public |
