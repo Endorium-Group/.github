@@ -5,8 +5,9 @@
 </p>
 
 <p align="center">
-  <b>Privileged access you host yourself.</b><br>
-  EndoriumFort is a sovereign PAM bastion: one audited gateway between your people and your infrastructure.
+  <b>One access. Not a network.</b><br>
+  EndoriumFort is a sovereign PAM bastion you host yourself: one audited gateway between your people and your infrastructure,<br>
+  for SSH, web apps, RDP, VNC, Kubernetes and file drives, straight from the browser.
 </p>
 
 <p align="center">
@@ -20,23 +21,32 @@
 <p align="center">
   <a href="https://github.com/Endorium-Group/EndoriumFort-CE/releases"><img src="https://img.shields.io/github/v/release/Endorium-Group/EndoriumFort-CE?style=flat-square&label=release" alt="Latest release"></a>
   <a href="https://github.com/Endorium-Group/EndoriumFort-CE/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Endorium-Group/EndoriumFort-CE/ci.yml?branch=master&label=CI&style=flat-square" alt="CI"></a>
+  <a href="https://github.com/Endorium-Group/EndoriumFort-CE/actions/workflows/release-gate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Endorium-Group/EndoriumFort-CE/release-gate.yml?branch=master&label=release%20gate&style=flat-square" alt="Release gate"></a>
   <a href="https://github.com/Endorium-Group/EndoriumFort-CE/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Endorium-Group/EndoriumFort-CE/codeql.yml?branch=master&label=CodeQL&style=flat-square" alt="CodeQL"></a>
   <a href="https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-source--available-orange?style=flat-square" alt="License"></a>
 </p>
 
 ---
 
-Operators shouldn't carry admin passwords and SSH keys around. With EndoriumFort they
-sign in once, open a session from the browser, and the bastion does the rest: it injects
-credentials from its vault, applies your rules, and writes every action to a hash-chained
-audit log. No SaaS control plane, no license server, and it runs fine air-gapped.
+A VPN puts a remote laptop on your network. EndoriumFort opens one door instead: people
+sign in once, pick a server, an application or a drive, and the bastion does the rest. It
+injects credentials from its vault, applies your rules, and writes every action to a
+hash-chained audit log, so tampering is detectable. No SaaS control plane, no license
+server, and it runs fine air-gapped.
+
+- **Admins and providers** get web SSH, RDP in the browser, VNC, Kubernetes shells and an isolated browser for web consoles, without holding a single password.
+- **Everyone else** gets the Workspace portal: their drives, web applications and remote computers, one click each, with the same policies and audit.
+- **Auditors** get the evidence: session recordings, per-session integrity chains, signed evidence packs and SIEM export.
 
 ```bash
-docker run -d -p 80:80 ghcr.io/endorium-group/endoriumfort:latest
+docker run -d --name endoriumfort -p 80:80 \
+  -v ef-data:/app/data -v ef-recordings:/app/recordings \
+  ghcr.io/endorium-group/endoriumfort:latest
 ```
 
-Then open `http://localhost`. The [quick start](https://github.com/Endorium-Group/EndoriumFort-CE#quick-start)
-covers Compose, building from source and production setups.
+Then open `http://localhost`: the first sign-in forces a password change and MFA enrollment.
+The [quick start](https://github.com/Endorium-Group/EndoriumFort-CE#quick-start) covers Compose
+(with the file share service), the signed APT packages, building from source and production setups.
 
 ### Activity
 
@@ -64,18 +74,25 @@ covers Compose, building from source and production setups.
 
 | Project | Role | Status |
 |---|---|---|
-| **[EndoriumFort CE](https://github.com/Endorium-Group/EndoriumFort-CE)** | The bastion itself: web SSH, HTTP proxy, remote browser isolation, vault, MFA, audit. C++ backend, React console. | Public |
-| **EndoriumFort DrawBridge** | Local Go agent that tunnels native clients (RDP, raw TCP) through the bastion, with `endoriumfort://` deep links. | Enterprise |
+| **[EndoriumFort CE](https://github.com/Endorium-Group/EndoriumFort-CE)** | The bastion itself: web SSH, HTTP proxy, remote browser isolation, file share drives, Workspace portal, vault, MFA, audit. C++ backend, React console. | Public |
+| **EndoriumFort WatchTower** | Browser RDP gateway written in Go with the standard library only, one process per session: clipboard per policy, recording, live observation, RemoteApp. | Enterprise |
+| **EndoriumFort Shield** | Direct web access gate: each published application on its own subdomain, opened with a single-use ticket signed by the bastion, with transfer rules and an HTTP journal. | Enterprise |
+| **EndoriumFort Keep** | The keep, where files are stored: the hardened file share service behind the web drives, shares, native drives and the file journal. | Included in CE |
+| **EndoriumFort PostGuard** | Site relay: calls the bastion from a remote network (no inbound port to open) and carries its sessions to the machines there. | Enterprise |
+| **EndoriumFort DrawBridge** | Local Go agent that tunnels native clients (RDP, raw TCP) through the bastion and mounts drives natively, with `endoriumfort://` deep links. | Enterprise |
 | **EndoriumFort Bird** | Mobile companion: approve access requests from a push notification, TOTP and passkey authenticator. | In development |
+| **EndoriumLearn** | Training platform: guided labs in a simulated console, quizzes and the partner certification. | Private |
 | **[EndoriumSpace](https://github.com/Endorium-Group/EndoriumSpace)** | [endorium.space](https://endorium.space): product site, docs, community Q&A, sizing calculator. | Public |
 | **[EndoriumStatus](https://github.com/Endorium-Group/EndoriumStatus)** | [status.endorium.space](https://status.endorium.space): public status page (Upptime). | Public |
 
 ### Editions
 
 The **Community Edition** is source-available and free for personal, educational, research
-and internal non-production use. The **Enterprise Edition** adds RDP/VNC, Kubernetes shells,
-session recording, just-in-time access, SIEM export and HA, with licenses verified fully
-offline. Enterprise gets one long-term release a year with 5 years of security fixes; every edition gets the latest release and its fixes. The split is documented in [OPEN-CORE.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/OPEN-CORE.md).
+and internal non-production use. The **Enterprise Edition** adds browser RDP and VNC,
+direct web access, Kubernetes shells, session recording, access requests and just-in-time
+access, drive versions and ransomware cut-off, ITDR, SIEM export and HA, with licenses
+(Ed25519 + ML-DSA-65) verified fully offline. Enterprise gets one long-term release a year
+with 5 years of security fixes; every edition gets the latest release and its fixes. The split is documented in [OPEN-CORE.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/OPEN-CORE.md).
 
 ### Also from Endorium
 
@@ -89,7 +106,7 @@ Questions about deploying it go to [Discussions](https://github.com/Endorium-Gro
 Security reports go through a [private advisory](https://github.com/Endorium-Group/EndoriumFort-CE/security/advisories/new) or to **security@endorium.space**, never a public issue.
 Service status is published at [status.endorium.space](https://status.endorium.space).
 
-For Enterprise licensing or anything else: **contact@endorium.space**
+For Enterprise licensing, partner trainings or anything else: **contact@endorium.space**
 
 ### Team
 
